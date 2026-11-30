@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Name – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #050608;
+    --text: #f3f5f7;
+    --muted: rgba(243, 245, 247, .72);
+    --glass: rgba(255, 255, 255, .07);
+    --glass-border: rgba(255, 255, 255, .18);
+    --accent: #7fd1ff;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font);
+    overflow: hidden;
+  }
+
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(40px, 14vh, 140px) 24px clamp(32px, 8vh, 80px);
+    isolation: isolate;
+  }
+
+  /* 1) Das grosse Foto: lege dein Bild als hero.jpg neben diese Datei */
+  .hero__bg {
+    position: absolute;
+    inset: -3%;
+    z-index: -2;
+    background:
+      url("hero.jpg") center / cover no-repeat,
+      linear-gradient(160deg, #3b5a73 0%, #1d2f40 45%, #0b121a 100%);
+    transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(1.04);
+    transition: transform .25s ease-out;
+  }
+
+  /* 2) Verlauf: unten sehr dunkel, nach oben heller, Mitte frei */
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top,
+        rgba(5, 6, 8, 1)    0%,
+        rgba(5, 6, 8, .92) 16%,
+        rgba(5, 6, 8, .55) 30%,
+        rgba(5, 6, 8, 0)   52%,
+        rgba(5, 6, 8, 0)   72%,
+        rgba(5, 6, 8, .38) 100%);
+  }
+
+  /* 3) Name oben in der Mitte */
+  .name {
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 6.5rem);
+    line-height: .98;
+    letter-spacing: -.03em;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
+  }
+  .name span { display: block; font-weight: 300; }
+
+  /* 4) Drei Buttons */
+  .nav {
+    width: min(1040px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .btn {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.12rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    overflow: hidden;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, background .3s, box-shadow .35s;
+  }
+
+  /* Licht, das dem Mauszeiger folgt */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(260px circle at var(--mx) var(--my), rgba(127, 209, 255, .30), transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .btn > * { position: relative; }
+
+  .btn__icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .14);
+    transition: background .3s, color .3s, transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .btn__icon svg { width: 22px; height: 22px; }
+
+  .btn__label { flex: 1; }
+
+  .btn__go {
+    width: 20px;
+    height: 20px;
+    opacity: .5;
+    transform: translateX(-4px);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    transform: translateY(-5px);
+    border-color: rgba(127, 209, 255, .6);
+    background: rgba(255, 255, 255, .11);
+    box-shadow: 0 18px 40px -12px rgba(127, 209, 255, .35), 0 0 0 1px rgba(127, 209, 255, .15);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before { opacity: 1; }
+  .btn:hover .btn__icon,
+  .btn:focus-visible .btn__icon { background: var(--accent); color: var(--ink); transform: rotate(-6deg) scale(1.05); }
+  .btn:hover .btn__go,
+  .btn:focus-visible .btn__go { opacity: 1; transform: translateX(0); }
+  .btn:active { transform: translateY(-1px) scale(.985); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Einmaliger Auftritt beim Laden */
+  .name, .btn { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .btn:nth-child(1) { animation-delay: .45s; }
+  .btn:nth-child(2) { animation-delay: .58s; }
+  .btn:nth-child(3) { animation-delay: .71s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 760px) {
+    body { overflow: auto; }
+    .hero { padding-top: 12vh; }
+    .nav { grid-template-columns: 1fr; gap: 12px; }
+    .btn { padding: 16px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="hero">
+  <div class="hero__bg" id="bg"></div>
+  <div class="hero__shade"></div>
+
+  <h1 class="name">
+    Giorgi
+    <span>Mkheidze</span>
+  </h1>
+
+  <nav class="nav" aria-label="Portfolio-Bereiche">
+    <a class="btn" href="regelung-automation.html">
+      <span class="btn__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+      </span>
+      <span class="btn__label">Regelung und Automation</span>
+      <svg class="btn__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="btn" href="self-projects.html">
+      <span class="btn__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+      </span>
+      <span class="btn__label">Self Projects</span>
+      <svg class="btn__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="btn" href="big-projects.html">
+      <span class="btn__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+      </span>
+      <span class="btn__label">Big Projects</span>
+      <svg class="btn__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+</main>
+
+<script>
+  // Licht auf den Buttons folgt der Maus
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      btn.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Sehr leichter Parallax-Effekt beim Hintergrundbild
+  const bg = document.getElementById('bg');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) {
+    window.addEventListener('pointermove', e => {
+      const x = (e.clientX / innerWidth - .5) * -16;
+      const y = (e.clientY / innerHeight - .5) * -10;
+      bg.style.setProperty('--px', x + 'px');
+      bg.style.setProperty('--py', y + 'px');
+    });
+  }
+</script>
+</body>
+</html>
